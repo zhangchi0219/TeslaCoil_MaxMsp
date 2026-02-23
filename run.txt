@@ -1,0 +1,1 @@
+cd tesla-coil-app && npm run dev
