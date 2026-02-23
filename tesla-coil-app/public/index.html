@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tesla Coil — 特斯拉线圈互动科普</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── 3D Canvas ──────────────────────────────────────────────────────────── -->
+<div id="canvas-container">
+  <canvas id="three-canvas"></canvas>
+</div>
+
+<!-- ── UI Overlay ─────────────────────────────────────────────────────────── -->
+<div id="overlay">
+
+  <!-- Title badge (top left) -->
+  <div id="title-badge">
+    <h1>⚡ TESLA COIL</h1>
+    <p>INTERACTIVE SCIENCE · MAX/MSP CONNECTED</p>
+  </div>
+
+  <!-- Connection status (top right) -->
+  <div id="connection-status">
+    <div id="status-dot"></div>
+    <span id="status-text">未连接</span>
+  </div>
+
+  <!-- Science panel (left side) -->
+  <div id="science-panel">
+    <div id="science-panel-header">
+      <h2>⚗ 科普知识库</h2>
+      <span class="panel-toggle">◀</span>
+    </div>
+    <div id="science-panel-content">
+      <!-- Tab navigation -->
+      <div class="science-tabs">
+        <button class="science-tab active" data-tab="principle">原理</button>
+        <button class="science-tab" data-tab="tesla">特斯拉</button>
+        <button class="science-tab" data-tab="musical">音乐</button>
+        <button class="science-tab" data-tab="safety">安全</button>
+      </div>
+
+      <!-- Tab: 工作原理 -->
+      <div class="science-section active" id="science-principle">
+        <h3>谐振变压器原理</h3>
+        <p>特斯拉线圈是一种高频谐振变压器，由尼古拉·特斯拉于1891年发明，可产生极高电压的交流电。</p>
+
+        <h3>核心组件</h3>
+        <ul>
+          <li><strong>初级线圈</strong>（Primary Coil）：少圈数、大半径，储存能量</li>
+          <li><strong>次级线圈</strong>（Secondary Coil）：多圈数、细导线，升压放电</li>
+          <li><strong>顶部环形电极</strong>（Toroid）：储存电荷、塑造电场分布</li>
+          <li><strong>共振电容</strong>：与线圈谐振，产生LC振荡</li>
+        </ul>
+
+        <div class="highlight-box">
+          谐振频率公式：f = 1 / (2π√LC)<br>
+          初级与次级谐振频率需精确匹配，以最大化能量传递。
+        </div>
+
+        <h3>放电原理</h3>
+        <p>当次级线圈顶部积累足够电荷，空气被击穿形成等离子体通道，产生可见电弧（闪电）。电弧温度可达 30,000 K，比太阳表面还热。</p>
+
+        <h3>SSTC vs DRSSTC</h3>
+        <ul>
+          <li><strong>SSTC</strong>：固态特斯拉线圈，用 MOSFET/IGBT 替代火花隙</li>
+          <li><strong>DRSSTC</strong>：双谐振固态线圈，效率更高，支持音频调制</li>
+        </ul>
+      </div>
+
+      <!-- Tab: 尼古拉·特斯拉 -->
+      <div class="science-section" id="science-tesla">
+        <h3>尼古拉·特斯拉 (1856-1943)</h3>
+        <p>塞尔维亚裔美国发明家，现代交流电系统之父，被誉为"改变世界的人"。</p>
+
+        <h3>重要发明</h3>
+        <ul>
+          <li>交流电（AC）发电机与电动机系统</li>
+          <li>特斯拉线圈（1891）</li>
+          <li>无线电（与马可尼共同争议）</li>
+          <li>无线能量传输（沃顿克里夫项目）</li>
+          <li>感应电动机、多相交流电</li>
+          <li>荧光灯、X射线研究</li>
+        </ul>
+
+        <div class="highlight-box">
+          "如果你想找到宇宙的秘密，就从能量、频率和振动的角度思考。"<br>
+          — 尼古拉·特斯拉
+        </div>
+
+        <h3>与爱迪生的"电流战争"</h3>
+        <p>特斯拉支持的交流电（AC）与爱迪生的直流电（DC）展开了激烈竞争。最终，AC 凭借远距离输电优势胜出，成为现代电网标准。</p>
+
+        <h3>晚年与遗憾</h3>
+        <p>特斯拉生前穷困潦倒，许多专利被剥夺，却在死后被誉为现代电气文明的基石。SI 单位制中磁通量密度的单位"特斯拉（T）"以他命名。</p>
+      </div>
+
+      <!-- Tab: 音乐特斯拉线圈 -->
+      <div class="science-section" id="science-musical">
+        <h3>音乐特斯拉线圈原理</h3>
+        <p>固态特斯拉线圈（SSTC/DRSSTC）通过调制开关频率，将音频信号"写入"电弧，使放电本身成为扬声器。</p>
+
+        <h3>工作机制</h3>
+        <ul>
+          <li>高频载波（通常 200kHz-1MHz）产生等离子体</li>
+          <li>音频信号（20Hz-20kHz）以 PWM 方式调制载波的<strong>占空比</strong></li>
+          <li>等离子体膨胀收缩推动空气，产生声波</li>
+          <li>电弧本身即是振膜——无需任何机械扬声器</li>
+        </ul>
+
+        <div class="highlight-box">
+          等离子体扬声器可还原 20kHz 以上超声波，
+          频率响应远超传统扬声器。
+        </div>
+
+        <h3>MIDI 控制</h3>
+        <p>通过 MIDI → 频率映射，将钢琴演奏实时转换为特斯拉线圈的放电频率：</p>
+        <ul>
+          <li>MIDI 音符 → 对应音高频率（f = 440 × 2^((n-69)/12)）</li>
+          <li>力度（Velocity）→ 电弧亮度 / 声音响度</li>
+          <li>和弦 → 多路调制或快速切换</li>
+        </ul>
+
+        <h3>本演示中的映射</h3>
+        <ul>
+          <li>音高 → 电弧颜色（低音蓝紫 → 高音白黄）</li>
+          <li>力度 → 电弧长度与亮度</li>
+          <li>和弦 → 同时存在多条电弧</li>
+        </ul>
+      </div>
+
+      <!-- Tab: 安全注意事项 -->
+      <div class="science-section" id="science-safety">
+        <div class="warning-box">
+          ⚠ 特斯拉线圈产生的高压电流足以致命！<br>
+          本页面为 3D 模拟演示，无实际危险。
+        </div>
+
+        <h3>真实装置的危险</h3>
+        <ul>
+          <li>输出电压可达数百千伏至数百万伏</li>
+          <li>射频干扰可损坏电子设备和心脏起搏器</li>
+          <li>臭氧（O₃）和氮氧化物为有毒副产品</li>
+          <li>强烈可见光和紫外线辐射</li>
+          <li>电磁脉冲（EMP）可损坏周围电子设备</li>
+        </ul>
+
+        <h3>专业操作规范</h3>
+        <ul>
+          <li>在专业场地操作，远离易燃物</li>
+          <li>使用法拉第笼保护操作人员</li>
+          <li>确保接地系统完善</li>
+          <li>佩戴射频防护装备</li>
+          <li>心脏病患者/心脏起搏器用户禁止靠近</li>
+          <li>禁止在室内无通风条件下运行</li>
+        </ul>
+
+        <div class="highlight-box">
+          本应用通过 Max/MSP + OSC 协议与特斯拉线圈控制器通信，
+          所有视觉效果均为 WebGL 3D 渲染模拟。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Science panel toggle button (visible when collapsed) -->
+  <button id="science-toggle-btn">⚗ 科普</button>
+
+  <!-- Monitor Panel (right side) -->
+  <div id="monitor-panel">
+
+    <!-- Dashboard -->
+    <div id="dashboard">
+      <h3>STATUS DASHBOARD</h3>
+      <div class="dash-grid">
+        <div class="dash-item">
+          <div class="dash-label">ACTIVE NOTES</div>
+          <div id="active-notes-display" class="dash-value active"></div>
+        </div>
+        <div class="dash-item">
+          <div class="dash-label">MSG RATE</div>
+          <div id="msg-rate" class="dash-value">0 msg/s</div>
+        </div>
+        <div class="dash-item" style="grid-column: 1/-1;">
+          <div class="dash-label">LAST MESSAGE</div>
+          <div id="last-msg" class="dash-value" style="font-size:11px; color: var(--text-secondary);">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message log -->
+    <div id="message-log-section">
+      <div id="log-header">
+        <h3>MESSAGE LOG <span id="log-count">(0)</span></h3>
+        <span id="log-toggle">▼</span>
+      </div>
+      <div id="message-log"></div>
+    </div>
+
+  </div>
+
+  <!-- Mode indicator (bottom center) -->
+  <div id="mode-indicator">
+    <span id="mode-label">MODE:</span>
+    <span id="mode-value">SINGLE</span>
+  </div>
+
+  <!-- Hints (bottom right) -->
+  <div id="hint">
+    鼠标拖拽旋转 · 滚轮缩放<br>
+    Max/MSP → OSC → UDP:8000
+  </div>
+
+</div><!-- #overlay -->
+
+<!-- ─── Three.js CDN ──────────────────────────────────────────────────────── -->
+<!-- Three.js core -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+<!-- OrbitControls -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<!-- Post-processing for Bloom -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+
+<!-- ─── App Scripts ──────────────────────────────────────────────────────── -->
+<script src="js/websocket.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/science-panel.js"></script>
+<script src="js/tesla-coil.js"></script>
+<script src="js/lightning.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
