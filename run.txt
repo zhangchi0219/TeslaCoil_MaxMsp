@@ -1,1 +1,16 @@
+# ====== 本地开发模式 ======
+# 启动（带热重载，修改代码后自动刷新）
 cd tesla-coil-app && npm run dev
+# 关闭：在终端按 Ctrl+C
+
+# ====== Docker 容器模式 ======
+# 首次启动（构建镜像并后台运行）
+cd tesla-coil-app && docker compose up --build -d
+# 日常启动（已构建过镜像，直接运行）
+cd tesla-coil-app && docker compose up -d
+# 查看运行日志
+cd tesla-coil-app && docker compose logs -f
+# 关闭容器
+cd tesla-coil-app && docker compose down
+# 重新构建并启动（代码有改动时）
+cd tesla-coil-app && docker compose up --build -d

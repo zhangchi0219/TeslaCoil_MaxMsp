@@ -1,0 +1,10 @@
+services:
+  tesla-coil:
+    build: .
+    container_name: tesla-coil
+    restart: unless-stopped
+    ports:
+      - "3000:3000"       # HTTP + WebSocket
+      - "8000:8000/udp"   # OSC UDP receiver
+    environment:
+      - NODE_ENV=production

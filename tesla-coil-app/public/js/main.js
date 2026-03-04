@@ -148,6 +148,10 @@ function handleGameEvent(data) {
         }
       }
       break;
+
+    case 'mode_change':
+      lightning.setMode(data.mode);
+      break;
   }
 }
 

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"E:/GitHub/Tesla_MaxMsp/TeslaCoil_MaxMsp/tesla-coil-app\" && npm install 2>&1)",
+      "Bash(true:*)",
+      "Bash(cd:*)",
+      "Bash(cd \"E:/GitHub/Tesla_MaxMsp/TeslaCoil_MaxMsp\" && git push origin main 2>&1)"
+    ]
+  }
+}
